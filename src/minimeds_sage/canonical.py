@@ -40,7 +40,8 @@ def corank1_walk(
     LW: list = []
 
     for i in range(1, n + 1):
-        K = T.contract_axis(0, u_i).left_kernel()
+        # Right kernel of T(u,-,-)^T, i.e. v with T(u,v,-) = 0 (as in the C code)
+        K = T.contract_axis(0, u_i).transpose().right_kernel()
         if K.dimension() != 1:
             return None
         v_i = K.basis()[0]
@@ -56,7 +57,7 @@ def corank1_walk(
             return None
         LW.append(w_i)
 
-        K = T.contract_axis(2, w_i).left_kernel()
+        K = T.contract_axis(2, w_i).transpose().right_kernel()
         if K.dimension() != 1:
             return None
         if i == n:
